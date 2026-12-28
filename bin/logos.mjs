@@ -261,11 +261,19 @@ async function cmdRender(argv) {
   let okN = 0,
     failN = failed.length;
   const entries = [];
+  const missingPNG = [];
   for (const f of figures) {
     if (f.error) continue;
     try {
       const ir = toIR(f.fig, { label: f.name, layout: opts.layout });
-      await kit.saveFigure(ir, { dir: outDir, name: f.name, png: opts.png, scale: opts.scale, log: false });
+      const paths = await kit.saveFigure(ir, {
+        dir: outDir,
+        name: f.name,
+        png: opts.png,
+        scale: opts.scale,
+        log: false,
+      });
+      if (opts.png && !paths.png) missingPNG.push(f.name);
       entries.push({ name: f.name, title: f.title });
       okN++;
       // --json 은 stdout 을 **순수 JSON** 으로 유지한다(진행 로그는 생략)
@@ -286,7 +294,8 @@ async function cmdRender(argv) {
     package: PKG_NAME,
     src: relative(process.cwd(), srcDir) || '.',
     out: relative(process.cwd(), outDir) || '.',
-    formats: ['svg', ...(opts.png ? ['png'] : [])],
+    formats: ['svg', ...(okN > missingPNG.length && opts.png ? ['png'] : [])],
+    ...(missingPNG.length ? { missingPNG } : {}),
     ok: okN,
     fail: failN,
     figures: entries.map((e) => ({ name: e.name, title: e.title })),
@@ -294,6 +303,10 @@ async function cmdRender(argv) {
   };
   writeFileSync(join(outDir, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
 
+  if (missingPNG.length && !opts.quiet)
+    warn(
+      'PNG 생성 실패 (' + missingPNG.length + '개). @resvg/resvg-js 로딩과 manifest.json의 missingPNG를 확인하세요.',
+    );
   if (opts.json) {
     log(JSON.stringify(manifest, null, 2));
   } else if (!opts.quiet) {

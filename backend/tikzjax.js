@@ -65,7 +65,7 @@ export async function tikzToSVG(tikzSource, opts = {}) {
 /** IR 노드 → TikZ → SVG (장황한 단계를 한 번에) */
 export async function irToTikZSVG(ir, opts) {
   const { emitTikZ } = await import('./tikz.js');
-  const tex = emitTikZ(ir.o.nodes, opts);
+  const tex = emitTikZ(ir.o.nodes, { ...opts, standalone: false });
   const svg = await tikzToSVG(tex, opts);
   return { tex, svg };
 }

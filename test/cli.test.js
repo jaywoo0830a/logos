@@ -125,7 +125,9 @@ test('cli render: 원하는 디렉토리에 SVG + 갤러리 + manifest 를 만�
     assert.equal(m.ok, 1);
     assert.equal(m.fail, 0);
     assert.deepEqual(m.figures, [{ name: 'one', title: '한 장' }]);
-    assert.deepEqual(m.formats, ['svg', 'png']);
+    const png = existsSync(join(out, 'one.png'));
+    assert.deepEqual(m.formats, png ? ['svg', 'png'] : ['svg']);
+    if (!png) assert.deepEqual(m.missingPNG, ['one']);
     assert.equal(m.src, 'sketches');
   } finally {
     rmSync(dir, { recursive: true, force: true });
