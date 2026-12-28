@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Logos · 교재용 도해 패턴</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --ink: #142f44;
+        --fine: #d8e0e0;
+        --sub: #4d6575;
+        --green: #006858;
+        --paper: #f6f7f4;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          16px/1.6 -apple-system,
+          BlinkMacSystemFont,
+          'Apple SD Gothic Neo',
+          'Malgun Gothic',
+          sans-serif;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+      }
+      main {
+        width: min(1400px, 92%);
+        margin: auto;
+        padding: 38px 0 60px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .brand {
+        font:
+          italic bold 31px Georgia,
+          serif;
+        color: var(--green);
+      }
+      .edition,
+      .id,
+      #position {
+        font:
+          13px/1.5 ui-monospace,
+          monospace;
+        letter-spacing: 0.03em;
+      }
+      .edition {
+        margin-left: auto;
+        color: var(--sub);
+      }
+      header {
+        border-top: 2px solid var(--ink);
+        padding-top: 13px;
+      }
+      .intro {
+        margin: 36px 0 26px;
+        align-items: end;
+        justify-content: space-between;
+      }
+      h1 {
+        font-size: clamp(30px, 4vw, 50px);
+        line-height: 1.25;
+        letter-spacing: -0.055em;
+      }
+      h1 span {
+        font:
+          italic 1.08em Georgia,
+          serif;
+        color: var(--green);
+        margin-left: 0.2em;
+      }
+      .intro p {
+        color: var(--sub);
+        margin-top: 8px;
+      }
+      button,
+      a,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      a {
+        border: 0;
+        cursor: pointer;
+        background: transparent;
+        text-decoration: none;
+        padding: 0;
+      }
+      button:not(.card),
+      a,
+      select {
+        font-size: 14px;
+        font-weight: 600;
+      }
+      :focus-visible {
+        outline: 3px solid #2b799b;
+        outline-offset: 3px;
+      }
+      #query {
+        min-width: 0;
+        width: min(365px, 100%);
+        padding: 12px 16px;
+        background: white;
+        border-radius: 9px;
+        border: 1px solid #adbfbe;
+      }
+      .filters {
+        position: sticky;
+        top: 0;
+        background: var(--paper);
+        z-index: 1;
+        border-bottom: 1px solid var(--fine);
+        padding: 10px 0 12px;
+        justify-content: space-between;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      nav button,
+      .action {
+        padding: 8px 13px;
+        border-radius: 7px;
+        transition: background 0.15s;
+      }
+      nav button small {
+        margin-left: 7px;
+        font:
+          12px ui-monospace,
+          monospace;
+      }
+      nav button:hover,
+      .action:hover {
+        background: #e0e9e6;
+      }
+      nav button[aria-pressed='true'],
+      .accent {
+        background: var(--green);
+        color: white;
+      }
+      .accent:hover {
+        background: #164d47;
+      }
+      .count {
+        margin: 18px 0;
+        color: var(--sub);
+        font-size: 14px;
+        justify-content: space-between;
+      }
+      label {
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+        cursor: pointer;
+        font-size: 14px;
+      }
+      input[type='checkbox'] {
+        accent-color: var(--green);
+        width: 17px;
+        height: 17px;
+        margin: 0;
+      }
+      #grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+      }
+      .card {
+        text-align: left;
+        background: #fff;
+        border: 1px solid var(--fine);
+        border-radius: 12px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition:
+          border-color 0.15s,
+          box-shadow 0.15s;
+      }
+      .card:hover {
+        border-color: #86afa8;
+        box-shadow: 0 6px 18px #2947590e;
+      }
+      .card strong {
+        font-size: 19px;
+        line-height: 1.4;
+        letter-spacing: -0.03em;
+        margin: 6px 20px 10px;
+      }
+      .id {
+        display: block;
+        font-weight: 600;
+        color: var(--green);
+      }
+      .card .id {
+        margin: 20px 20px 0;
+      }
+      [data-key='m'] {
+        color: #135f9c;
+      }
+      [data-key='p'] {
+        color: #a44326;
+      }
+      [data-key='c'] {
+        color: #80417e;
+      }
+      [data-key='x'] {
+        color: #53579e;
+      }
+      img {
+        width: 100%;
+        height: auto;
+        display: block;
+        background: white;
+      }
+      .card img {
+        margin-top: auto;
+      }
+      .question {
+        display: block;
+        border-top: 1px solid #edf0f0;
+        padding: 16px 20px;
+        font-size: 14px;
+        line-height: 1.65;
+        color: #324f60;
+        min-height: 102px;
+      }
+      .printAnswer {
+        display: none;
+      }
+      #empty {
+        text-align: center;
+        padding: 80px 0;
+        color: var(--sub);
+      }
+      footer {
+        margin-top: 32px;
+        font-size: 14px;
+        color: var(--sub);
+      }
+      dialog {
+        width: min(1280px, 95%);
+        max-width: none;
+        max-height: 93dvh;
+        padding: 0;
+        border: none;
+        border-radius: 14px;
+        color: inherit;
+      }
+      dialog::backdrop {
+        background: #0c253fc2;
+      }
+      body:has(dialog[open]) {
+        overflow: hidden;
+      }
+      .toolbar {
+        position: sticky;
+        top: 0;
+        background: #fff;
+        padding: 12px 22px;
+        border-bottom: 1px solid var(--fine);
+        gap: 6px;
+        z-index: 2;
+      }
+      #position {
+        margin-right: auto;
+      }
+      button:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .figure,
+      .code {
+        min-width: 0;
+        padding: 22px;
+      }
+      h2 {
+        font-size: 24px;
+        line-height: 1.35;
+        margin: 7px 0 15px;
+        letter-spacing: -0.04em;
+      }
+      #problem {
+        font-size: 16px;
+      }
+      #figure {
+        margin: 12px 0;
+      }
+      details {
+        background: #eef6f2;
+        color: #163e37;
+        border-radius: 8px;
+        padding: 12px 16px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: bold;
+      }
+      details p {
+        margin-top: 8px;
+      }
+      .code {
+        background: #f1f4f5;
+        border-left: 1px solid var(--fine);
+      }
+      .code .row {
+        justify-content: space-between;
+        gap: 6px;
+      }
+      pre {
+        font:
+          13px/1.65 ui-monospace,
+          monospace;
+        white-space: pre;
+        overflow: auto;
+        background: #132d40;
+        color: #e2f5f0;
+        border-radius: 8px;
+        padding: 16px;
+        max-height: 55dvh;
+        tab-size: 2;
+      }
+      #usage,
+      .hint {
+        font-size: 13px;
+        color: var(--sub);
+        margin: 8px 0;
+      }
+      #usage {
+        font-family: ui-monospace, monospace;
+      }
+      @media (max-width: 1100px) {
+        #grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .filters {
+          position: static;
+        }
+      }
+      @media (max-width: 880px) {
+        .split {
+          display: block;
+        }
+        .figure,
+        .code {
+          padding: 18px;
+        }
+        .toolbar {
+          padding: 9px 12px;
+        }
+        .code {
+          border: none;
+        }
+      }
+      @media (max-width: 670px) {
+        #grid {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+        main {
+          padding-top: 16px;
+        }
+        .intro {
+          margin: 24px 0 12px;
+        }
+        #query {
+          width: 100%;
+        }
+        nav button,
+        .action {
+          padding: 7px 9px;
+        }
+        .question {
+          min-height: 0;
+        }
+        .toolbar {
+          gap: 2px;
+        }
+        .toolbar .action {
+          padding: 7px;
+        }
+        .edition {
+          font-size: 11px;
+        }
+        .count {
+          gap: 6px;
+        }
+        .card strong {
+          font-size: 18px;
+        }
+      }
+      @media print {
+        @page {
+          size: A4;
+          margin: 13mm;
+        }
+        body {
+          background: white;
+          font-size: 12pt;
+        }
+        main {
+          width: 100%;
+          padding: 0;
+        }
+        header,
+        .intro,
+        .count,
+        .filters,
+        footer,
+        dialog {
+          display: none;
+        }
+        #grid {
+          display: block;
+        }
+        .card {
+          display: block;
+          width: 100%;
+          border: 0;
+          border-bottom: 1px solid #aaa;
+          border-radius: 0;
+          padding: 4mm 0;
+          break-inside: avoid;
+        }
+        .card:nth-child(2n + 1) {
+          break-before: page;
+        }
+        .card:first-child {
+          break-before: auto;
+        }
+        .card .id,
+        .card strong,
+        .question {
+          margin: 0;
+          padding: 0;
+          display: block;
+          min-height: 0;
+        }
+        .card img {
+          width: 100mm;
+          margin: 1mm auto;
+        }
+        body.answers .printAnswer {
+          display: block;
+          margin-top: 3mm;
+          font-size: 10pt;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="row">
+        <div class="brand">Logos</div>
+        <div class="edition">0.6 &nbsp; / &nbsp; 교재 도해 예제집</div>
+      </header>
+      <div class="intro row">
+        <div>
+          <h1>교재용 도해 패턴 <span id="total"></span></h1>
+          <p>그림을 선택하면 문제와 풀이, 실행 코드를 함께 볼 수 있습니다.</p>
+        </div>
+        <input type="search" id="query" aria-label="예제 검색" placeholder="제목, 문제, API 검색 · 삼투압, point" />
+      </div>
+      <div class="filters row">
+        <nav aria-label="분야"></nav>
+        <div class="row">
+          <label><input id="answer" type="checkbox" />풀이 포함</label>
+          <button id="print" class="action">검색 결과 인쇄</button>
+        </div>
+      </div>
+      <div class="count row">
+        <span id="count" role="status"></span><button id="reset" class="action">초기화</button>
+      </div>
+      <section id="grid" aria-label="도해 목록"></section>
+      <p id="empty" hidden>조건에 맞는 예제가 없습니다. 검색어를 줄이거나 분야를 바꿔 보세요.</p>
+      <footer>
+        Logos 0.6 · Node.js 24+ · 그림은 조건을 설명하는 교육용 모형입니다. 일부 도식은 길이와 각도를 강조해 나타냅니다.
+      </footer>
+    </main>
+    <dialog aria-labelledby="heading">
+      <div class="toolbar row">
+        <span id="position" aria-live="polite"></span>
+        <button class="action" id="prev">← 이전</button>
+        <button class="action" id="next">다음 →</button>
+        <button class="action accent" id="close" autofocus>닫기</button>
+      </div>
+      <div class="split">
+        <div class="figure">
+          <span id="meta" class="id"></span>
+          <h2 id="heading"></h2>
+          <p id="problem"></p>
+          <img id="figure" width="640" height="384" alt="" />
+          <details>
+            <summary>풀이와 설계 근거</summary>
+            <p id="solution"></p>
+          </details>
+        </div>
+        <div class="code">
+          <div class="row">
+            <label><input id="full" type="checkbox" />공통 코드 펼치기</label>
+            <div>
+              <button class="action" id="copy">복사</button><a class="action" id="js">JS 저장</a
+              ><a class="action accent" id="svg">SVG 저장</a>
+            </div>
+          </div>
+          <pre tabindex="0" aria-label="JavaScript 예제"><code id="source"></code></pre>
+          <p class="hint" id="notice" role="status"></p>
+          <p class="hint">
+            복사하거나 저장하면 공통 코드가 포함됩니다. Logos 0.6 저장소의 최상위 폴더에 저장한 뒤 다음 명령으로
+            실행하세요.
+          </p>
+          <p id="usage"></p>
+        </div>
+      </div>
+    </dialog>
+    <script id="data" type="application/json">
+      <!--PATTERNS-->
+    </script>
+    <script>
+      const $ = (selector) => document.querySelector(selector);
+      const records = JSON.parse($('#data').textContent);
+      const nav = $('nav'),
+        grid = $('#grid'),
+        query = $('#query'),
+        dialog = $('dialog');
+      const element = (tag, cls, text) => {
+        const node = document.createElement(tag);
+        if (cls) node.className = cls;
+        if (text) node.textContent = text;
+        return node;
+      };
+      const subjects = [...new Set(records.map((item) => item.subject))];
+      const code = (item) => item.name.slice(0, 3).toUpperCase();
+      const identify = (node, item) => {
+        node.textContent = code(item) + '  /  ' + item.subject;
+        node.dataset.key = item.name[0];
+        return node;
+      };
+      const prepare = (s) => s.normalize('NFC').toLowerCase();
+      const index = new Map(
+        records.map((item) => [
+          item,
+          prepare([item.name, item.subject, item.title, item.question, item.solution, item.source].join(' ')),
+        ]),
+      );
+      // 첫 화면에는 각 분야를 골고루 보여 주고, 분야별 보기에서는 파일 번호 순서를 지킨다.
+      const mixed = [...records].sort((a, b) => Number(a.name.slice(1, 3)) - Number(b.name.slice(1, 3)));
+      let subject = '전체',
+        visible = [],
+        current;
+      $('#total').textContent = records.length;
+      for (const name of ['전체', ...subjects]) {
+        const button = element('button', '', name);
+        button.dataset.subject = name;
+        button.append(
+          element(
+            'small',
+            '',
+            String(name === '전체' ? records.length : records.filter((item) => item.subject === name).length),
+          ),
+        );
+        button.onclick = () => {
+          subject = name;
+          filter();
+          window.scrollTo(0, 0);
+        };
+        nav.append(button);
+      }
+      function card(item, i) {
+        const button = element('button', 'card');
+        const img = element('img');
+        img.loading = 'lazy';
+        img.width = 640;
+        img.height = 384;
+        img.alt = '';
+        img.src = item.image;
+        button.append(
+          identify(element('span', 'id'), item),
+          element('strong', '', item.title),
+          img,
+          element('span', 'question', item.question),
+          element('span', 'printAnswer', '풀이 · ' + item.solution),
+        );
+        button.onclick = () => show(i);
+        return button;
+      }
+      function filter() {
+        const terms = prepare(query.value).trim().split(/\s+/);
+        const list = subject === '전체' ? mixed : records.filter((item) => item.subject === subject);
+        visible = list.filter((item) => terms.every((term) => index.get(item).includes(term)));
+        for (const button of nav.children)
+          button.setAttribute('aria-pressed', String(button.dataset.subject === subject));
+        grid.replaceChildren(...visible.map(card));
+        $('#count').textContent = subject + ' · ' + visible.length + '개';
+        $('#empty').hidden = visible.length > 0;
+        $('#print').disabled = !visible.length;
+      }
+      function codeView() {
+        const item = visible[current];
+        $('#source').textContent = $('#full').checked ? item.portable : item.source;
+        $('pre').scrollTop = $('pre').scrollLeft = 0;
+      }
+      function show(i) {
+        current = i;
+        const item = visible[i];
+        $('#heading').textContent = item.title;
+        $('#position').textContent = i + 1 + ' / ' + visible.length;
+        $('#prev').disabled = i === 0;
+        $('#next').disabled = i === visible.length - 1;
+        identify($('#meta'), item);
+        $('#problem').textContent = item.question;
+        $('#figure').src = item.image;
+        $('#figure').alt = item.title;
+        $('#solution').textContent = item.solution;
+        $('details').open = $('#answer').checked;
+        $('#svg').href = item.image;
+        $('#svg').download = item.name + '.svg';
+        $('#js').href = 'data:text/javascript;charset=utf-8,' + encodeURIComponent(item.portable);
+        $('#js').download = item.name + '.mjs';
+        $('#usage').textContent = 'node bin/logos.mjs render ' + item.name + '.mjs --no-png --out output/demo';
+        $('#notice').textContent = '';
+        codeView();
+        if (!dialog.open) dialog.showModal();
+        dialog.scrollTop = 0;
+      }
+      query.oninput = filter;
+      $('#reset').onclick = () => {
+        subject = '전체';
+        query.value = '';
+        filter();
+        query.focus();
+      };
+      $('#full').onchange = codeView;
+      $('#print').onclick = () => {
+        document.body.classList.toggle('answers', $('#answer').checked);
+        for (const img of grid.querySelectorAll('img')) img.loading = 'eager';
+        window.print();
+      };
+      $('#prev').onclick = () => show(current - 1);
+      $('#next').onclick = () => show(current + 1);
+      $('#close').onclick = () => dialog.close();
+      dialog.onkeydown = (e) => {
+        if (e.target.closest('pre') || e.altKey || e.ctrlKey || e.metaKey) return;
+        if (e.key === 'ArrowLeft' && current > 0) show(current - 1);
+        if (e.key === 'ArrowRight' && current + 1 < visible.length) show(current + 1);
+      };
+      $('#copy').onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(visible[current].portable);
+          $('#notice').textContent = '공통 코드를 포함해 복사했습니다.';
+        } catch {
+          $('#full').checked = true;
+          codeView();
+          const range = document.createRange();
+          range.selectNodeContents($('#source'));
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          $('#notice').textContent = '전체 코드를 선택했습니다. ⌘C 또는 Ctrl+C로 복사하세요.';
+        }
+      };
+      filter();
+    </script>
+  </body>
+</html>

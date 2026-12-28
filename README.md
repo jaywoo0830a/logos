@@ -11,10 +11,12 @@
 
 ![삼각형의 회전, 경사면 위의 물체와 힘, 물 분자의 구조식과 루이스 전자점식](docs/guides/science.svg)
 
-**0.6에서 시작하기** · [권장 예제 12개](examples/recommended/README.md) · [공통 도형과 분야별 API](docs/guides/SCIENCE.md)
+**0.6에서 시작하기** · [교재용 도해 패턴 150개](examples/patterns/README.md) · [입문 예제 12개](examples/recommended/README.md) · [공통 도형과 분야별 API](docs/guides/SCIENCE.md)
 
-저장소에서 Node.js 24 이상으로 `npm ci` 후 `npm run recommended`를 실행하세요.
-`output/recommended/guide.html`에서 그림을 확인할 수 있습니다.
+Node.js 24 이상에서 `npm ci` 후 `npm run patterns`를 실행하고 `output/patterns/index.html`을 여세요.
+클린 코드·수학·물리·화학·융합 각 30개의 문제와 풀이를 검색하고 코드와 SVG를 저장할 수 있습니다.
+입문 예제는 `npm run recommended`로 만들고 `output/recommended/guide.html`에서 봅니다.
+
 기존 수학 코드는 같은 import 경로를 유지합니다. 역학은 `@jaywoo0830a/logos/physics`,
 분자 도식은 `@jaywoo0830a/logos/chemistry`에서 가져옵니다.
 
@@ -105,6 +107,7 @@ export const figures = [
 git clone https://github.com/jaywoo0830a/logos.git && cd logos
 npm install
 npm run test:unit     # 로컬 Node에서 테스트
+npm run patterns      # 5개 분야의 도해 패턴 150개와 오프라인 갤러리
 npm run recommended   # 수학·역학·화학 예제 12개
 npm test              # Linux에서 도커로 전체 테스트
 npm run format        # prettier 3.9.6 로 전체 포맷
@@ -140,11 +143,12 @@ npm 설치 사용자도 패키지에 `scripts/` · `Dockerfile` 이 함께 오�
 
 ## 3. 예제 (`examples/`)
 
-처음에는 [권장 예제](examples/recommended/README.md)에서 한 파일을 골라 실행하세요.
+[입문 예제 12개](examples/recommended/README.md)로 시작하거나 [도해 패턴 150개](examples/patterns/README.md)에서 필요한 문제를 고르세요.
 각 파일은 별도 초기화 없이 CLI와 JavaScript 양쪽에서 쓸 수 있습니다.
 
 ```
 examples/
+  patterns/    D·M·P·C·X 각 01…30   ← 문제·풀이·그림·실행 코드 (npm run patterns)
   recommended/ 01…12                 ← 분야별 권장 코드 (npm run recommended)
   parity/      mpl_parity_*.js       ← matplotlib 그림 재현 (회귀 기준 123 figure)
   plugin/      plugin_demo.js        ← 플러그인 데모 (코어 수정 0)

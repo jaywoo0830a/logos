@@ -60,6 +60,7 @@
     "docs/extend/ADAPT.md",
     "domains",
     "examples/recommended",
+    "examples/patterns",
     "docs/guides/SCIENCE.md",
     "docs/guides/science.svg"
   ],
@@ -84,7 +85,8 @@
     "workflow": "bash scripts/install.sh && bash scripts/render.sh -p examples/workflow -s sketches -o out",
     "examples": "node examples/parity/mpl_parity_11ab.js && node examples/parity/mpl_parity_9b.js && node examples/parity/mpl_parity_9c.js && node examples/parity/mpl_parity_12a2.js && node examples/parity/mpl_parity_12a1.js && node examples/plugin/plugin_demo.js",
     "serve": "bash scripts/serve.sh",
-    "recommended": "node bin/logos.mjs render examples/recommended --out output/recommended && node scripts/science-gallery.mjs"
+    "recommended": "node bin/logos.mjs render examples/recommended --out output/recommended && node scripts/science-gallery.mjs",
+    "patterns": "node scripts/patterns.mjs"
   },
   "dependencies": {
     "@cortex-js/compute-engine": "^0.27.0",
