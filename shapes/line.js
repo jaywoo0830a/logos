@@ -54,7 +54,7 @@ export class Line extends Drawable {
     const seg = this.clipped(ctx.world);
     if (!seg) return [];
     const [[x1, y1], [x2, y2]] = seg;
-    return [
+    const out = [
       node('path', {
         ops: [
           { op: 'M', x: x1, y: y1 },
@@ -68,6 +68,23 @@ export class Line extends Drawable {
         style: pickStyle(c),
       }),
     ];
+    if (c.label != null) {
+      const t = 0.8;
+      out.push(
+        node('text', {
+          x: x1 + (x2 - x1) * t,
+          y: y1 + (y2 - y1) * t,
+          dxPx: c.labelOff?.dx ?? 8,
+          dyPx: c.labelOff?.dy ?? -8,
+          text: renderText(c.label),
+          math: typeof c.label?.toLatex === 'function',
+          color: c.color,
+          font: c.font,
+          transforms: c.transforms,
+        }),
+      );
+    }
+    return out;
   }
 }
 

@@ -4,6 +4,7 @@
 //   draw(pair..pair), draw(circle(pair,r), pen), dot(pair, pen),
 //   label("…", pair, NE|E|SE…), filldraw(path--cycle, fillpen, drawpen),
 //   graph(real f(real), a, b, n=…)
+import { texLabel } from './tex-label.js';
 import { spawn } from 'node:child_process';
 import { writeFileSync, readFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -52,7 +53,7 @@ function pen(color, weight, style) {
 const invisible = 'invisible';
 function ltx(text) {
   if (text == null) return '';
-  const s = typeof text?.toLatex === 'function' ? text.toLatex() : String(text);
+  const s = typeof text?.toLatex === 'function' ? text.toLatex() : texLabel(text);
   // Asymptote label 은 문자열 인자를 받는다 → "$...$" 를 따옴표로 감싼다.
   const q = `"${s.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
   return q.includes('$') ? q : `"$${s.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}$"`;
@@ -93,12 +94,13 @@ export function irToAsymptote(nodes, opts = {}) {
     switch (nd.kind) {
       case 'point':
         lines.push(`dot((${n(d.x)}, ${n(d.y)}), ${rgbPen(d.color)});`);
-        if (d.label) lines.push(`label(${ltx(d.label)}, (${n(d.x)}, ${n(d.y)}), ${labelPos(d.labelOff)});`);
+        if (d.label) lines.push(`label(${ltx(d.label)}, (${n(d.x)}, ${n(d.y)}), ${labelPos(d.labelOff ?? 'NE')});`);
         break;
       case 'circle': {
         const st = pen(d.color, d.stroke, d.style);
-        const fill = d.fill && d.fill !== 'none' ? `+fill:${rgbPen(d.fill)}` : '';
-        lines.push(`draw(circle((${n(d.cx)}, ${n(d.cy)}), ${n(d.r)}), ${st}${fill});`);
+        const disk = `circle((${n(d.cx)}, ${n(d.cy)}), ${n(d.r)})`;
+        if (d.fill && d.fill !== 'none') lines.push(`filldraw(${disk}, ${rgbPen(d.fill)}, ${st});`);
+        else lines.push(`draw(${disk}, ${st});`);
         break;
       }
       case 'ellipse': {
@@ -144,13 +146,17 @@ export function irToAsymptote(nodes, opts = {}) {
       }
       case 'arrow': {
         const st = pen(d.color, d.stroke, d.style);
-        const head = d.headless ? '' : ' + Arrow';
+        const head = d.headless ? '' : ', Arrow';
         lines.push(`draw((${n(d.x1)},${n(d.y1)})--(${n(d.x2)},${n(d.y2)}), ${st}${head});`);
+        if (d.label) lines.push(`label(${ltx(d.label)}, (${n((d.x1 + d.x2) / 2)}, ${n((d.y1 + d.y2) / 2)}), N);`);
         break;
       }
-      case 'text':
-        lines.push(`label(${ltx(d.text)}, (${n(d.x)}, ${n(d.y)}), ${labelPos(d.labelOff)});`);
+      case 'text': {
+        const side = d.anchor === 'end' ? 'W' : d.anchor === 'start' ? 'E' : null;
+        const alignment = d.labelOff ? labelPos(d.labelOff) : side;
+        lines.push(`label(${ltx(d.text)}, (${n(d.x)}, ${n(d.y)})${alignment ? ', ' + alignment : ''});`);
         break;
+      }
       default:
         break;
     }

@@ -190,7 +190,14 @@ export class SceneIR {
 
   /** JSXGraph 인터랙티브 HTML — ADAPT §2 (선택) */
   toJSXGraphHTML(opts = {}) {
-    return buildJSXGraphHTML(this.o.nodes, opts);
+    const { world: w, size, equal } = this.o;
+    return buildJSXGraphHTML(this.o.nodes, {
+      bbox: [w.xmin, w.ymax, w.xmax, w.ymin],
+      width: size[0],
+      height: size[1],
+      equal,
+      ...opts,
+    });
   }
 
   /** KaTeX 조판된 <figure> HTML — ADAPT §4 (좌표는 world→screen 매핑 적용) */
@@ -237,9 +244,13 @@ export class SceneIR {
     let Resvg;
     try {
       ({ Resvg } = await import('@resvg/resvg-js'));
-    } catch {
+    } catch (cause) {
+      if (cause.code !== 'ERR_MODULE_NOT_FOUND') {
+        throw new Error('toPNG(): @resvg/resvg-js 로딩 실패 — ' + cause.message, { cause });
+      }
       throw new Error(
         'toPNG() 는 @resvg/resvg-js 가 필요합니다. `npm i -D @resvg/resvg-js` 후 사용하세요. (대안: toSVG())',
+        { cause },
       );
     }
     // safe: 화면 밖 도형 제거 + 뷰 클리핑 — resvg 래스터의 하드 크래시(abort) 방지 패스.
@@ -296,7 +307,11 @@ export function panels(figures, opts = {}) {
           c = i % cols;
         const x = outer + c * (cw + gap);
         const y = titleH + outer + r * (ch + gap);
-        return f.toSVG(so).replace(/^<svg /, `<svg x="${x}" y="${y}" `);
+        // 중첩 SVG도 id를 공유한다. 다른 패널의 화살촉·그라디언트가 섞이지 않게 한다.
+        return f
+          .toSVG(so)
+          .replace(/(\bid="|url\(#)(lgbg|lgsArrow\d+|logosClip\d+|logosGrad\d+)/g, '$1panel' + i + '-$2')
+          .replace(/^<svg /, `<svg x="${x}" y="${y}" `);
       });
       const t = opts.title
         ? `<text x="${W / 2}" y="${titleH * 0.72}" font-size="20" font-weight="bold" text-anchor="middle" fill="#222">${escAttr(opts.title)}</text>`

@@ -61,7 +61,7 @@ export class Scene {
   constructor(conf = {}) {
     this._conf = {
       dim: 2,
-      equal: false,
+      equal: null,
       axes: null,
       grid: null,
       polarGrid: false,
@@ -112,8 +112,8 @@ export class Scene {
     const arr = ranges.map((r) => (Array.isArray(r) ? r : [r, r]));
     return this.set({ view: arr });
   }
-  equal() {
-    return this.set({ equal: true });
+  equal(enabled = true) {
+    return this.set({ equal: Boolean(enabled) });
   }
   axes(cfg = true) {
     return this.set({ axes: cfg });
@@ -260,7 +260,8 @@ export class Scene {
     checkAsserts(conf.asserts);
 
     // 3D 씬은 좌표 왜곡을 막기 위해 정사각(equal) 렌더를 기본 활성화한다.
-    const effectiveEqual = conf.equal || dim === 3;
+    // 복합 도형은 같은 축척을 기본으로 사용해 각도와 벡터 크기를 보존한다.
+    const effectiveEqual = dim === 3 || (conf.equal ?? conf.shapes.some((s) => s?.prefersEqual === true));
 
     return new SceneIR({
       nodes,

@@ -1,4 +1,4 @@
-# `@jaywoo0830a/logos` — 수학 그림을 코드로 쓰는 DSL
+# `@jaywoo0830a/logos` — 수학·물리·화학 교재용 그림을 코드로 쓰는 DSL
 
 [![npm](https://img.shields.io/npm/v/@jaywoo0830a/logos.svg)](https://www.npmjs.com/package/@jaywoo0830a/logos)
 [![license](https://img.shields.io/npm/l/@jaywoo0830a/logos.svg)](LICENSE)
@@ -9,15 +9,24 @@
 > 점 하나 찍는 코드가 교과서 그림 한 장이 되고, 같은 코드가 SVG · PNG · TikZ ·
 > Asymptote · JSXGraph 로 나옵니다. 순수 JavaScript(Node ESM), 3D 기하 포함.
 
+![삼각형의 회전, 경사면 위의 물체와 힘, 물 분자의 구조식과 루이스 전자점식](docs/guides/science.svg)
+
+**0.6에서 시작하기** · [권장 예제 12개](examples/recommended/README.md) · [공통 도형과 분야별 API](docs/guides/SCIENCE.md)
+
+저장소에서 Node.js 24 이상으로 `npm ci` 후 `npm run recommended`를 실행하세요.
+`output/recommended/guide.html`에서 그림을 확인할 수 있습니다.
+기존 수학 코드는 같은 import 경로를 유지합니다. 역학은 `@jaywoo0830a/logos/physics`,
+분자 도식은 `@jaywoo0830a/logos/chemistry`에서 가져옵니다.
+
 ```js
-import { scene, point, circle, kit } from '@jaywoo0830a/logos';
+import { point, circle, segment, kit } from '@jaywoo0830a/logos';
 
 const fig = kit
   .plot2d([-3, 3], [-3, 3], { equal: true })
   .title('원 위의 점과 반지름')
   .add(
     circle.center(point(0, 0)).radius(2).color(kit.palette.blue).stroke(2),
-    kit.seg(point(0, 0), point(2, 0), { dash: [4, 3] }), // 반지름(직선)
+    segment(point(0, 0), point(2, 0)).dash([4, 3]), // 반지름
     point(2, 0).dot().label('P'),
   );
 
@@ -33,7 +42,7 @@ await kit.saveFigures([['radius', () => fig, '원 위의 점과 반지름']], { 
 
 ```
 docs/
-  guides/   KIT.md · WORKFLOW.md        ← 그림을 쓰는 법 (작성·실행)
+  guides/   SCIENCE.md · KIT.md · WORKFLOW.md ← 그림을 쓰는 법 (작성·실행)
   spec/     DSL.md · INTERFACE.md       ← 언어 · API 계약 (무엇이 있는가)
   extend/   PLUGIN.md · ADAPT.md        ← 코어 밖 확장 (플러그인 · 외부엔진)
   testing/  SCENARIOS.md · TEXTBOOK.md · COVERAGE.md
@@ -41,22 +50,22 @@ docs/
   process/  0911-PLAN.md · FEEDBACK.md  ← 작업 이력 · DX 제안 (비-스펙)
 ```
 
-| 문서                                                                 | 무엇을 담고 있나                                                                                |
-| -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| **`README.md`** (이 문서)                                            | 저장소 안내 — 실행 방법·구조·검증                                                               |
-| [`docs/guides/KIT.md`](docs/guides/KIT.md)                           | **예제/그림 작성 가이드** — `kit.js`, 3D 도우미, `linalg`(행렬·벡터), 타이포그래피(행간·자간)   |
-| [`docs/guides/WORKFLOW.md`](docs/guides/WORKFLOW.md)                 | **워크플로우(도커+배시, 리눅스 전용)** — 설치 → 작성 → 실행 → 렌더 4단계, CLI/스크립트 레퍼런스 |
-| [`docs/spec/DSL.md`](docs/spec/DSL.md)                               | 언어 스펙 — Scene/도형/주석/영역, IR, 백엔드 파이프라인                                         |
-| [`docs/spec/INTERFACE.md`](docs/spec/INTERFACE.md)                   | 사용자 코드 미리보기(읽히는 코드 모음)                                                          |
-| [`docs/extend/PLUGIN.md`](docs/extend/PLUGIN.md)                     | **플러그인(체이너블 확장) 아키텍처** — 코어 수정 없이 기능을 붙이는 8가지 확장 지점             |
-| [`docs/extend/ADAPT.md`](docs/extend/ADAPT.md)                       | 외부엔진 어댑터 — SymPy · Asymptote · TikZJax · JSXGraph · KaTeX                                |
-| [`docs/testing/SCENARIOS.md`](docs/testing/SCENARIOS.md)             | 검증 시나리오 A–L (초·중·고 / 미적분 / 3D)                                                      |
-| [`docs/testing/TEXTBOOK.md`](docs/testing/TEXTBOOK.md)               | 수학 원서 50 시나리오 (Stewart / Strang / Ross / Serra …)                                       |
-| [`docs/testing/COVERAGE.md`](docs/testing/COVERAGE.md)               | 테스트 커버리지 매트릭스                                                                        |
-| [`docs/process/0911-PLAN.md`](docs/process/0911-PLAN.md)             | 작업 계획·이력(무엇을 왜 바꿨는지)                                                              |
-| [`docs/process/FEEDBACK.md`](docs/process/FEEDBACK.md)               | 구문·DX 제안(코드 변경 없는 제안 모음)                                                          |
-| [`CHANGELOG.md`](CHANGELOG.md)                                       | 버전별 변경 이력 (Keep a Changelog)                                                             |
-| [`LICENSE`](LICENSE)                                                 | MIT                                                                                             |
+| 문서                                                     | 무엇을 담고 있나                                                                                |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| **`README.md`** (이 문서)                                | 저장소 안내 — 실행 방법·구조·검증                                                               |
+| [`docs/guides/KIT.md`](docs/guides/KIT.md)               | **예제/그림 작성 가이드** — `kit.js`, 3D 도우미, `linalg`(행렬·벡터), 타이포그래피(행간·자간)   |
+| [`docs/guides/WORKFLOW.md`](docs/guides/WORKFLOW.md)     | **워크플로우(도커+배시, 리눅스 전용)** — 설치 → 작성 → 실행 → 렌더 4단계, CLI/스크립트 레퍼런스 |
+| [`docs/spec/DSL.md`](docs/spec/DSL.md)                   | 언어 스펙 — Scene/도형/주석/영역, IR, 백엔드 파이프라인                                         |
+| [`docs/spec/INTERFACE.md`](docs/spec/INTERFACE.md)       | 사용자 코드 미리보기(읽히는 코드 모음)                                                          |
+| [`docs/extend/PLUGIN.md`](docs/extend/PLUGIN.md)         | **플러그인(체이너블 확장) 아키텍처** — 코어 수정 없이 기능을 붙이는 8가지 확장 지점             |
+| [`docs/extend/ADAPT.md`](docs/extend/ADAPT.md)           | 외부엔진 어댑터 — SymPy · Asymptote · TikZJax · JSXGraph · KaTeX                                |
+| [`docs/testing/SCENARIOS.md`](docs/testing/SCENARIOS.md) | 검증 시나리오 A–L (초·중·고 / 미적분 / 3D)                                                      |
+| [`docs/testing/TEXTBOOK.md`](docs/testing/TEXTBOOK.md)   | 수학 원서 50 시나리오 (Stewart / Strang / Ross / Serra …)                                       |
+| [`docs/testing/COVERAGE.md`](docs/testing/COVERAGE.md)   | 테스트 커버리지 매트릭스                                                                        |
+| [`docs/process/0911-PLAN.md`](docs/process/0911-PLAN.md) | 작업 계획·이력(무엇을 왜 바꿨는지)                                                              |
+| [`docs/process/FEEDBACK.md`](docs/process/FEEDBACK.md)   | 구문·DX 제안(코드 변경 없는 제안 모음)                                                          |
+| [`CHANGELOG.md`](CHANGELOG.md)                           | 버전별 변경 이력 (Keep a Changelog)                                                             |
+| [`LICENSE`](LICENSE)                                     | MIT                                                                                             |
 
 ---
 
@@ -87,7 +96,7 @@ export const figures = [
 ```
 
 - PNG 출력은 선택입니다 — `@resvg/resvg-js`(선택 의존성)가 설치돼 있으면 자동으로 켜집니다
-  (`--no-png` 로 끌 수 있습니다). SVG 는 의존성 없이 항상 나옵니다.
+  (`--no-png` 로 끌 수 있습니다). SVG 출력에는 resvg가 필요하지 않습니다.
 - 플러그인은 `@jaywoo0830a/logos/plugins/geometry-extras.js` 처럼 하위 경로로 가져옵니다.
 
 ### 2.2 리포지토리에서 (개발 · 예제 재현 · 도커 워크플로)
@@ -95,28 +104,30 @@ export const figures = [
 ```bash
 git clone https://github.com/jaywoo0830a/logos.git && cd logos
 npm install
-npm test              # 전체 테스트를 도커에서 (210개)
+npm run test:unit     # 로컬 Node에서 테스트
+npm run recommended   # 수학·역학·화학 예제 12개
+npm test              # Linux에서 도커로 전체 테스트
 npm run format        # prettier 3.9.6 로 전체 포맷
 npm run examples      # 대표 예제 5개 + 플러그인 데모 → output/…
 npm run workflow      # 워크플로우 4단계(도커+배시) → examples/workflow/out
 npm run serve         # http://localhost:18080/  (렌더 갤러리 · 도커)
 ```
 
-| 스크립트                                                      | 설명                                                                                                                             |
-| ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `npm test`                                                    | **도커에서** 단위 + 시나리오 + 불변식 + 스냅샷 + 백엔드 + 플러그인 + CLI (총 210) · 호스트에서 돌리려면 `npm run test:unit`      |
-| `npm run format`                                              | prettier 3.9.6 로 전체 포맷 (`format:check` 는 검사만)                                                                           |
-| `npm run parity11ab`                                          | 삼각함수 **31 figure**(11A 19 + 11B 12) 재현 — `output/parity11a`, `output/parity11b`                                            |
-| `npm run parity9b` / `parity9c` / `parity12a2` / `parity12a1` | 2D 기하 25 / 3D 기하 35 / 행렬과 벡터 20 / 복소수 12 figure 재현                                                                 |
-| `npm run plugin-demo`                                         | **플러그인 데모 4 figure**(코어 수정 0 — `ray`·`arc.circular`·`hatch` 노드·체이닝 확장) — `output/plugin-demo`                   |
-| `npm run clean-code`                                          | **API별 최소 예제 30개**(`examples/clean-code/` · 각 예제는 별도 프로세스) — `output/clean-code/<예제이름>/`                      |
+| 스크립트                                                      | 설명                                                                                                                                         |
+| ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm test`                                                    | **도커에서** 단위 + 시나리오 + 불변식 + 스냅샷 + 백엔드 + 플러그인 + CLI · 호스트에서 돌리려면 `npm run test:unit`                           |
+| `npm run format`                                              | prettier 3.9.6 로 전체 포맷 (`format:check` 는 검사만)                                                                                       |
+| `npm run parity11ab`                                          | 삼각함수 **31 figure**(11A 19 + 11B 12) 재현 — `output/parity11a`, `output/parity11b`                                                        |
+| `npm run parity9b` / `parity9c` / `parity12a2` / `parity12a1` | 2D 기하 25 / 3D 기하 35 / 행렬과 벡터 20 / 복소수 12 figure 재현                                                                             |
+| `npm run plugin-demo`                                         | **플러그인 데모 4 figure**(코어 수정 0 — `ray`·`arc.circular`·`hatch` 노드·체이닝 확장) — `output/plugin-demo`                               |
+| `npm run clean-code`                                          | **API별 최소 예제 30개**(`examples/clean-code/` · 각 예제는 별도 프로세스) — `output/clean-code/<예제이름>/`                                 |
 | `npm run workflow`                                            | **워크플로우 4단계**(도커+배시 · 리눅스) — `examples/workflow/sketches` → `examples/workflow/out` ([`WORKFLOW.md`](docs/guides/WORKFLOW.md)) |
-| `npm run render`                                              | `bash scripts/render.sh` (스케치 폴더 → 원하는 출력 디렉토리)                                                                    |
-| `npm run serve:out`                                           | `bash scripts/serve.sh out 18080` (렌더 결과를 브라우저로)                                                                       |
-| `npm run examples`                                            | 위 여섯을 연속 실행                                                                                                              |
-| `npm run snap:update`                                         | 골든 SVG 스냅샷 재생성(`test/fixtures/`, 로컬 전용)                                                                              |
-| `npm run serve`                                               | `output/` 정적 서버(갤러리 + SVG/PNG · 도커)                                                                                     |
-| `npm run test:svg`                                            | SCENARIOS SVG 문자열 회귀만                                                                                                       |
+| `npm run render`                                              | `bash scripts/render.sh` (스케치 폴더 → 원하는 출력 디렉토리)                                                                                |
+| `npm run serve:out`                                           | `bash scripts/serve.sh out 18080` (렌더 결과를 브라우저로)                                                                                   |
+| `npm run examples`                                            | 위 여섯을 연속 실행                                                                                                                          |
+| `npm run snap:update`                                         | 골든 SVG 스냅샷 재생성(`test/fixtures/`, 로컬 전용)                                                                                          |
+| `npm run serve`                                               | `output/` 정적 서버(갤러리 + SVG/PNG · 도커)                                                                                                 |
+| `npm run test:svg`                                            | SCENARIOS SVG 문자열 회귀만                                                                                                                  |
 
 Docker(선택): **이미지 하나**로 전부 처리합니다 — `docker compose up web`(갤러리 서버),
 `docker compose run --rm logos`(테스트), `docker compose run --rm render`(렌더).
@@ -129,11 +140,12 @@ npm 설치 사용자도 패키지에 `scripts/` · `Dockerfile` 이 함께 오�
 
 ## 3. 예제 (`examples/`)
 
-`examples/` 는 **목적별 네 폴더**로 나뉩니다 — 회귀 기준(parity·plugin)과 학습용(clean-code·
-workflow)이 섞이지 않습니다.
+처음에는 [권장 예제](examples/recommended/README.md)에서 한 파일을 골라 실행하세요.
+각 파일은 별도 초기화 없이 CLI와 JavaScript 양쪽에서 쓸 수 있습니다.
 
 ```
 examples/
+  recommended/ 01…12                 ← 분야별 권장 코드 (npm run recommended)
   parity/      mpl_parity_*.js       ← matplotlib 그림 재현 (회귀 기준 123 figure)
   plugin/      plugin_demo.js        ← 플러그인 데모 (코어 수정 0)
   clean-code/  01…30 … + run-all.js  ← API별 최소 사용 예 (학습 · `npm run clean-code`)
@@ -189,6 +201,7 @@ docs/               문서 — guides/(작성·워크플로) · spec/(언어·AP
 linalg.js           행렬 · 벡터 수치 도우미 (mat · vec) — 행렬과 벡터 그림의 계산
 complex.js          복소수 수치 도우미 (cplx · Complex) — 복소평면 그림의 계산
 core/               Scene · IR 노드 · Drawable 프로토콜 · plugin.js(체이너블 확장 레지스트리)
+domains/            physics/(힘과 장치) · chemistry/(분자 그래프와 표현)
 shapes/             2D/3D 도형 — point line curve circle ellipse parabola …
                     threeD.js(x) threeD2.js(입체) threeD3.js(곡선/곡면: curve3·arrow3·
                     surfaceParam·axes3·quadrics·circle3·frame3)
@@ -199,7 +212,7 @@ annotate.js         각도·정적분·화살표·치수·텍스트 주석
 transform.js        회전·평행이동·반사·스케일·행렬(matrix)
 plugins/            배포/예시 플러그인 (geometry-extras.js — ray·arc·hatch·체이닝·테마·훅)
 test/               단위/시나리오/불변식/스냅샷/백엔드/플러그인 + 공용 씬(scenes.js)
-examples/           목적별 4폴더 — parity/(mpl 재현 123) · plugin/(데모) · clean-code/(학습 30)
+examples/           recommended/(수학·물리·화학) · parity/(mpl 재현 123) · plugin/(데모) · clean-code/(학습 30)
                     · workflow/(설치→렌더 재현)
 output/             렌더 산출물(재생성 가능, git 추적 제외)
 ```

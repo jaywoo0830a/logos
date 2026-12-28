@@ -1,7 +1,7 @@
 {
   "name": "@jaywoo0830a/logos",
-  "version": "0.4.1",
-  "description": "Matplotlib-parity math figure DSL in pure JavaScript (Node ESM) — one chainable scene emits SVG, PNG, TikZ, Asymptote and JSXGraph.",
+  "version": "0.6.0",
+  "description": "Scientific illustration DSL for mathematics, physics and chemistry — compose textbook diagrams in JavaScript.",
   "type": "module",
   "main": "index.js",
   "bin": {
@@ -9,6 +9,9 @@
   },
   "exports": {
     ".": "./index.js",
+    "./math": "./index.js",
+    "./physics": "./domains/physics/index.js",
+    "./chemistry": "./domains/chemistry/index.js",
     "./kit.js": "./kit.js",
     "./linalg.js": "./linalg.js",
     "./complex.js": "./complex.js",
@@ -54,7 +57,11 @@
     "docs/spec/DSL.md",
     "docs/spec/INTERFACE.md",
     "docs/extend/PLUGIN.md",
-    "docs/extend/ADAPT.md"
+    "docs/extend/ADAPT.md",
+    "domains",
+    "examples/recommended",
+    "docs/guides/SCIENCE.md",
+    "docs/guides/science.svg"
   ],
   "scripts": {
     "test": "bash scripts/test.sh",
@@ -76,7 +83,8 @@
     "serve:out": "bash scripts/serve.sh out 18080",
     "workflow": "bash scripts/install.sh && bash scripts/render.sh -p examples/workflow -s sketches -o out",
     "examples": "node examples/parity/mpl_parity_11ab.js && node examples/parity/mpl_parity_9b.js && node examples/parity/mpl_parity_9c.js && node examples/parity/mpl_parity_12a2.js && node examples/parity/mpl_parity_12a1.js && node examples/plugin/plugin_demo.js",
-    "serve": "bash scripts/serve.sh"
+    "serve": "bash scripts/serve.sh",
+    "recommended": "node bin/logos.mjs render examples/recommended --out output/recommended && node scripts/science-gallery.mjs"
   },
   "dependencies": {
     "@cortex-js/compute-engine": "^0.27.0",
@@ -107,7 +115,10 @@
     "latex",
     "teaching",
     "textbook",
-    "3d"
+    "3d",
+    "physics",
+    "chemistry",
+    "scientific-illustration"
   ],
   "author": "jaywoo0830a",
   "license": "MIT",

@@ -3,7 +3,7 @@
 #   목적: "모든 걸 다 설치해 둔 하나의 이미지" — 사용자는 코드만 쓰고 렌더만 하면 된다.
 #     ① 렌더/서빙/테스트에 필요한 런타임 + 폰트 + 수학 엔진(SymPy·Asymptote)을 모두 담는다
 #     ② 사용자 작업 폴더는 /work 로 마운트
-#     ③ ENTRYPOINT 가 `logos` CLI  (docker run ... logos:0.4.0 new sketches)
+#     ③ ENTRYPOINT 가 `logos` CLI  (docker run ... logos:0.6.0 new sketches)
 #
 #   빌드   : bash scripts/install.sh          (또는 scripts/build-image.sh)
 #   렌더   : bash scripts/render.sh -s sketches -o out

@@ -368,3 +368,6 @@ export default {
   range,
   view,
 };
+
+export { Component, Group, group } from './core/component.js';
+export { quantity } from './core/measure.js';

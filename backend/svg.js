@@ -556,7 +556,7 @@ function renderNode(n, m, scaleX, scaleY, t, gradId, box) {
         headAttr = '';
       if (d.head) {
         const id = 'lgsArrow' + ++CLIPN;
-        headDefs = `<defs><marker id="${id}" markerWidth="9" markerHeight="9" refX="6" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 L2,4 Z" fill="${st.stroke}"/></marker></defs>`;
+        headDefs = `<defs><marker id="${id}" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 L2,4 Z" fill="${st.stroke}"/></marker></defs>`;
         headAttr = ` marker-end="url(#${id})"`;
       }
       return (
@@ -810,7 +810,7 @@ function renderNode(n, m, scaleX, scaleY, t, gradId, box) {
       if (!d.headless) {
         const id = 'lgsArrow' + ++CLIPN;
         parts.push(
-          `<defs><marker id="${id}" markerWidth="9" markerHeight="9" refX="6" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 L2,4 Z" fill="${st.stroke}"/></marker></defs>`,
+          `<defs><marker id="${id}" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 L2,4 Z" fill="${st.stroke}"/></marker></defs>`,
         );
         parts.push(
           `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${st.stroke}" stroke-width="${st['stroke-width']}"${dashAttr} marker-end="url(#${id})" opacity="${st.opacity}"/>`,

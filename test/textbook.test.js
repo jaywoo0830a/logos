@@ -43,18 +43,24 @@ test('#1 함수 그래프 + 정의역 라벨', () => {
 });
 
 test('#2 수직점근선 + 극한 (1/(x-1))', () => {
-  const svg = scene()
+  const ir = scene()
     .view([-4, 5], [-6, 8])
     .axes()
     .add(
-      curve.fn((x) => 1 / (x - 1)).on([-3, 4]),
+      curve
+        .fn((x) => 1 / (x - 1))
+        .on([-3, 4])
+        .color('#1268a5'),
       line.vertical(1).dash([4, 3]).color('#888'),
-      annotate.caption(tex`\lim_{x \to 1} \frac{1}{x-1} = \infty`),
+      annotate.caption(tex`\lim_{x \to 1^+} \frac{1}{x-1} = \infty`),
     )
-    .compile()
-    .toSVG();
-  const M = [...String(svg).matchAll(/\bM -?[\d.]+/g)];
-  assert.ok(M.length >= 2, `불연속 path 분리 (M ${M.length}개)`);
+    .compile();
+  // 좌표축·눈금·점근선을 제외한 함수 자체의 두 가지를 검사한다.
+  const branches = ir.o.nodes.filter((n) => n.kind === 'path' && n.data.color === '#1268a5');
+  assert.equal(branches.length, 2);
+  assert.ok(branches[0].data.ops.every((p) => p.x < 1 && p.y < 0));
+  assert.ok(branches[1].data.ops.every((p) => p.x > 1 && p.y > 0));
+  assert.match(ir.toSVG(), /1268a5/);
 });
 
 test('#4 좌·우극한 (열린 점)', () => {
